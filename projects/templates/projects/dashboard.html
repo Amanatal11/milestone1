@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Project Manager{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>My Boards</h1>
+        <button class="btn btn-primary" onclick="alert('Create Board functionality coming soon!')">Create Board</button>
+    </div>
+
+    {% if boards %}
+    <div class="board-grid">
+        {% for board in boards %}
+        <div class="board-card">
+            <h3>{{ board.title }}</h3>
+            <p>{{ board.description|truncatewords:20 }}</p>
+            <span class="created-at">Created: {{ board.created_at|date:"M d, Y" }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>You haven't created any boards yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
